@@ -13,7 +13,7 @@ const ACTIVE_BY_PATH = {
   '/health': 'health',
   '/mobility': 'mobility', '/map-search': 'mobility', '/parking-data': 'mobility',
   '/culture-leisure': 'weekend', '/weekend': 'weekend', '/cafes': 'weekend', '/restaurants': 'weekend', '/calendar': 'weekend',
-  '/neighborhoods': 'neighborhoods', '/public-facilities': 'neighborhoods',
+  '/neighborhoods': 'neighborhoods', '/public-facilities': 'neighborhoods', '/route-planner': 'neighborhoods',
   '/future-plan': 'future', '/policy-news': 'future',
   '/local-services': 'repair', '/local-repair-shops': 'repair'
 };
@@ -32,7 +32,7 @@ const PAGE_VISUALS = {
 const SOURCE_V2_PATHS = new Set([
   '/kids', '/health', '/mobility', '/culture-leisure', '/neighborhoods', '/future-plan',
   '/policy-news', '/cafes', '/restaurants', '/weekend', '/kids-play',
-  '/school-roadmap', '/parking-data', '/public-facilities', '/calendar'
+  '/school-roadmap', '/parking-data', '/public-facilities', '/calendar', '/route-planner'
 ]);
 const REPAIR_TERMS = ['washer','dishwasher','refrigerator','aircon','boiler','bathroom','basin','toilet','shower','bidet','kitchen','sink','faucet','middle-door','interior-door','doorlock','fire-door','window','screen','window-sash','balcony','wardrobe','ceiling-fan','outlet','drying-rack','induction'];
 const LEGACY_CATEGORY_BLOCKS = ['.page-priority-grid','.content-visual','.category-brief','.community-check','.callout-strip','.api-live-panel','.weather-live-card','.feature-article'];
@@ -209,7 +209,7 @@ export async function onRequest(context) {
         if (activeKey) next.add('tc-category-page');
         if (isArticle) next.add('tc-article-page');
         element.setAttribute('class', Array.from(next).join(' '));
-        if (path !== '/' && !sourceV2) element.append('<script defer src="/assets/site-v2.js?v=20260921-1"></script>', { html: true });
+        if (path !== '/' && !sourceV2) element.append('<script defer src="/assets/site-v2.js?v=20261201-1"></script>', { html: true });
         if (activeKey && activeKey !== 'repair' && !sourceV2) element.append('<script defer src="/assets/category-v2.js?v=20260827-2"></script>', { html: true });
         if (isArticle) element.append('<script defer src="/assets/article-density-v2.js?v=20260827-1"></script>', { html: true });
       }

@@ -1,0 +1,33 @@
+.route-planner{display:grid;gap:var(--tc-space-11)}
+.route-planner__intro{max-width:760px}
+.route-planner__form{display:grid;gap:var(--tc-space-10);padding:var(--tc-space-10);border:1px solid var(--tc-color-border);border-radius:var(--tc-radius-md);background:var(--tc-color-surface-raised)}
+.route-planner__fieldset{display:grid;gap:var(--tc-space-6);margin:0;padding:0;border:0}
+.route-planner__legend{margin-bottom:var(--tc-space-3);font-size:var(--tc-font-size-xl);font-weight:var(--tc-font-weight-strong);color:var(--tc-color-text)}
+.route-planner__options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--tc-space-6)}
+.route-planner__option{position:relative;display:grid;gap:var(--tc-space-2);min-height:98px;padding:var(--tc-space-8);border:1px solid var(--tc-color-border);border-radius:var(--tc-radius-sm);background:var(--tc-color-surface);cursor:pointer;transition:border-color var(--tc-motion-fast),background var(--tc-motion-fast),transform var(--tc-motion-fast)}
+.route-planner__option:hover{border-color:#94a3b8;background:var(--tc-color-surface);transform:translateY(-1px)}
+.route-planner__option:has(input:checked){border-color:var(--tc-color-focus);background:#eff6ff;box-shadow:0 0 0 2px rgba(29,78,216,.12)}
+.route-planner__option input{position:absolute;inset:0;width:1px;height:1px;opacity:0}
+.route-planner__option strong{font-size:var(--tc-font-size-lg);color:var(--tc-color-text)}
+.route-planner__option span{font-size:var(--tc-font-size-sm);line-height:1.5;color:var(--tc-color-muted)}
+.route-planner__select{min-height:46px;padding:0 var(--tc-space-7);border:1px solid var(--tc-color-border);border-radius:var(--tc-radius-xs);background:var(--tc-color-surface);color:var(--tc-color-text);font:inherit}
+.route-planner__actions{display:flex;flex-wrap:wrap;gap:var(--tc-space-5);align-items:center}
+.route-planner__actions button{min-height:46px;padding:0 var(--tc-space-9);border:1px solid var(--tc-color-surface-strong);border-radius:var(--tc-radius-pill);background:var(--tc-color-surface-strong);color:var(--tc-color-inverse);font:inherit;font-weight:var(--tc-font-weight-strong);cursor:pointer}
+.route-planner__actions button.secondary{border-color:var(--tc-color-border);background:var(--tc-color-surface);color:var(--tc-color-text)}
+.route-planner__actions button:hover{filter:brightness(1.08)}
+.route-planner__actions button:focus-visible,.route-planner__option input:focus-visible+strong{outline:3px solid var(--tc-color-focus);outline-offset:3px}
+.route-planner__privacy{margin:0;font-size:var(--tc-font-size-xs);color:var(--tc-color-muted)}
+.route-planner__result{display:grid;gap:var(--tc-space-8);padding:var(--tc-space-10);border:1px solid var(--tc-color-border);border-radius:var(--tc-radius-md);background:var(--tc-color-surface)}
+.route-planner__result[hidden]{display:none}
+.route-planner__result-head{display:flex;justify-content:space-between;gap:var(--tc-space-8);align-items:start}
+.route-planner__result h2{margin:0}
+.route-planner__result-kicker{margin:0;color:var(--tc-color-muted);font-size:var(--tc-font-size-sm)}
+.route-planner__result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tc-space-7)}
+.route-planner__result-card{padding:var(--tc-space-8);border:1px solid var(--tc-color-border);border-radius:var(--tc-radius-sm);background:var(--tc-color-surface-raised)}
+.route-planner__result-card h3{margin:0 0 var(--tc-space-5);font-size:var(--tc-font-size-lg)}
+.route-planner__result-card ul{margin:0;padding-left:1.2em}
+.route-planner__result-card li{margin:var(--tc-space-3) 0;font-size:var(--tc-font-size-sm);line-height:1.6;color:var(--tc-color-muted)}
+.route-planner__links{display:flex;flex-wrap:wrap;gap:var(--tc-space-5)}
+.route-planner__links a{color:var(--tc-color-link);font-size:var(--tc-font-size-sm);font-weight:var(--tc-font-weight-strong);text-decoration:underline;text-underline-offset:3px}
+.route-planner__status{min-height:1.5em;margin:0;color:var(--tc-color-muted);font-size:var(--tc-font-size-sm)}
+@media(max-width:720px){.route-planner__result-head{display:grid}.route-planner__result-grid{grid-template-columns:1fr}.route-planner__form,.route-planner__result{padding:var(--tc-space-8)}.route-planner__actions{display:grid}.route-planner__actions button{width:100%}}
